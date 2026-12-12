@@ -466,11 +466,64 @@
           <button type="button" id="reset-tasting" class="no-print text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[#b87a4b] transition cursor-pointer">重設品嚐紀錄</button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-1.5 px-4 py-2.5 rounded-xl coffee-bg-soft border coffee-border-soft text-xs">
-          <span class="font-semibold coffee-accent">品嚐三步曲：</span>
-          <span>① 先聞香氣（乾香／濕香）</span>
-          <span>② 趁熱小口啜飲（感受酸質與香氣）</span>
-          <span>③ 稍涼再品嚐（體會甜感與餘韻變化）</span>
+<!-- Interactive Tasting Steps (品嚐步驟) -->
+        <div id="sec-tasting-steps" class="scroll-mt-16 p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider coffee-accent">Tasting Guide</span>
+              <h4 class="text-sm font-bold mt-0.5">咖啡品嚐三步曲</h4>
+            </div>
+            <span class="no-print text-xs text-[var(--muted-foreground)]">點擊步驟查看品嚐技巧</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="tasting-steps-grid">
+            <button type="button" data-tstep="0" aria-pressed="true" class="tstep-btn interactive-card p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2 hover:border-[#b87a4b] transition cursor-pointer text-left">
+              <div class="w-16 h-16 sm:w-full sm:h-auto sm:aspect-square shrink-0 overflow-hidden rounded-lg border border-[var(--border)] bg-[#faf7f2]">
+                <img src="images/tasting_step1.jpg" alt="品嚐步驟一：聞香氣" class="w-full h-full object-cover block" />
+              </div>
+              <div class="space-y-0.5">
+                <div class="text-xs font-mono font-bold coffee-accent">TASTE 1</div>
+                <div class="text-xs font-semibold">聞香氣 Aroma</div>
+                <div class="text-xs text-[var(--muted-foreground)] sm:hidden">乾香與濕香第一印象</div>
+              </div>
+            </button>
+
+            <button type="button" data-tstep="1" aria-pressed="false" class="tstep-btn interactive-card p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2 hover:border-[#b87a4b] transition cursor-pointer text-left">
+              <div class="w-16 h-16 sm:w-full sm:h-auto sm:aspect-square shrink-0 overflow-hidden rounded-lg border border-[var(--border)] bg-[#faf7f2]">
+                <img src="images/tasting_step2.jpg" alt="品嚐步驟二：趁熱啜飲" class="w-full h-full object-cover block" />
+              </div>
+              <div class="space-y-0.5">
+                <div class="text-xs font-mono font-bold coffee-accent">TASTE 2</div>
+                <div class="text-xs font-semibold">趁熱啜飲 Slurp</div>
+                <div class="text-xs text-[var(--muted-foreground)] sm:hidden">霧化香氣與明亮果酸</div>
+              </div>
+            </button>
+
+            <button type="button" data-tstep="2" aria-pressed="false" class="tstep-btn interactive-card p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex sm:flex-col items-center sm:text-center gap-3 sm:gap-2 hover:border-[#b87a4b] transition cursor-pointer text-left">
+              <div class="w-16 h-16 sm:w-full sm:h-auto sm:aspect-square shrink-0 overflow-hidden rounded-lg border border-[var(--border)] bg-[#faf7f2]">
+                <img src="images/tasting_step3.jpg" alt="品嚐步驟三：稍涼再飲與餘韻" class="w-full h-full object-cover block" />
+              </div>
+              <div class="space-y-0.5">
+                <div class="text-xs font-mono font-bold coffee-accent">TASTE 3</div>
+                <div class="text-xs font-semibold">稍涼再飲 Finish</div>
+                <div class="text-xs text-[var(--muted-foreground)] sm:hidden">體會甜感、醇厚與餘韻</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="tstep-title" class="font-bold text-sm"></span>
+                <span id="tstep-focus" class="px-2 py-0.5 rounded-full coffee-bg-soft coffee-accent font-medium"></span>
+              </div>
+              <p id="tstep-desc" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+            </div>
+            <div class="no-print flex items-center gap-2 shrink-0 self-end sm:self-center">
+              <button type="button" id="tstep-prev" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] hover:border-[#b87a4b] transition cursor-pointer">上一步</button>
+              <button type="button" id="tstep-next" class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">下一步</button>
+            </div>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="tasting-cards"></div>
@@ -834,6 +887,40 @@
 
     roastSlider.addEventListener('input', e => selectRoast(Number(e.target.value)));
     selectRoast(0);
+
+    
+    // ---------- 4b. Interactive Tasting Steps (品嚐步驟) ----------
+    const tastingSteps = [
+      {
+        title: 'TASTE 1｜聞香氣（Aroma）',
+        focus: '留意：花香 · 果香 · 酒香 · 焦糖堅果',
+        desc: '先聞未注水前的「乾香」與沖好後的「濕香」。輕輕將杯口靠近鼻尖，捕捉這支豆最直接的第一印象，並對比淺焙花果與中焙焦糖香氣的差異。'
+      },
+      {
+        title: 'TASTE 2｜趁熱啜飲（Slurp Hot）',
+        focus: '留意：前段香氣 · 明亮酸質 · 乾淨度',
+        desc: '趁咖啡還溫熱時小口「啜吸」（讓少許空氣與咖啡液同時入口），能令香氣霧化直衝鼻腔，最容易嚐出柑橘、檸檬或酒桶發酵的奔放前調。'
+      },
+      {
+        title: 'TASTE 3｜稍涼再飲與餘韻（Cool Down & Finish）',
+        focus: '留意：甜感提升 · 醇厚度 · 餘韻長短',
+        desc: '待咖啡降溫至微溫再飲一次！溫度降低後口腔對甜感與口感厚薄（像茶般清爽或奶油般圓潤）的感受會更明顯，最後留意吞嚥後口中停留的回甘餘韻。'
+      }
+    ];
+    let activeTStep = 0;
+    const tstepBtns = document.querySelectorAll('.tstep-btn');
+    function renderTStep(idx) {
+      activeTStep = (idx + tastingSteps.length) % tastingSteps.length;
+      const d = tastingSteps[activeTStep];
+      document.getElementById('tstep-title').textContent = d.title;
+      document.getElementById('tstep-focus').textContent = d.focus;
+      document.getElementById('tstep-desc').textContent = d.desc;
+      tstepBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === activeTStep)));
+    }
+    tstepBtns.forEach((b, i) => b.addEventListener('click', () => renderTStep(i)));
+    document.getElementById('tstep-prev').addEventListener('click', () => renderTStep(activeTStep - 1));
+    document.getElementById('tstep-next').addEventListener('click', () => renderTStep(activeTStep + 1));
+    renderTStep(0);
 
     // ---------- 5. Featured 3 Beans & Interactive Tasting Cards ----------
     const beans = [
